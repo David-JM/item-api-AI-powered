@@ -1,0 +1,51 @@
+spring:
+  profiles:
+    active: in-memory
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+---
+spring:
+  config:
+    activate:
+      on-profile: in-memory
+  data:
+    mongodb:
+    # No se usa, pero puedes dejar el bloque vacío
+  main:
+    allow-bean-definition-overriding: true
+
+logging:
+  level:
+    org.mongodb.driver: OFF
+    org.springframework.data.mongodb: OFF
+    root: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  main:
+    allow-bean-definition-overriding: true
+  data:
+    mongodb:
+      database: itemdb_test
+      host: localhost
+      port: 0
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 7.0.14
+logging:
+  level:
+    org.mongodb.driver: INFO
+    org.springframework.data.mongodb: WARN

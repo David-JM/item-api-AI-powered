@@ -1,0 +1,15 @@
+buildscript {
+    ext {
+        springBootVersion = '3.5.4'
+        springdocVersion = '2.8.13'
+        lombokVersion = '1.18.38'
+        jacocoVersion = '0.8.13'
+    }
+}
+
+plugins {
+    id 'org.springframework.boot' version '3.5.4'
+    id 'jacoco'
+}
+
+apply from: './main.gradle'

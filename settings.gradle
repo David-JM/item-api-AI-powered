@@ -1,0 +1,15 @@
+rootProject.name = 'item-api'
+
+include ':model'
+project(':model').projectDir = file('./domain/model')
+
+include ':use-case'
+project(':use-case').projectDir = file('./application/use-case')
+
+include ':entry-points'
+project(':entry-points').projectDir = file('./infrastructure/entry-points')
+include ':driven-adapters'
+project(':driven-adapters').projectDir = file('./infrastructure/driven-adapters')
+
+include ':main-app'
+project(':main-app').projectDir = file('./app/main-app')

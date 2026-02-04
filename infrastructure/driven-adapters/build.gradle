@@ -1,0 +1,6 @@
+dependencies {
+    implementation project(':model')
+    implementation project(':use-case')
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb-reactive'
+    testImplementation 'de.flapdoodle.embed:de.flapdoodle.embed.mongo.spring3x:4.21.0'
+}

@@ -1,0 +1,12 @@
+apply plugin: 'org.springframework.boot'
+
+dependencies {
+	implementation project(':driven-adapters')
+	implementation project(':entry-points')
+    implementation project(':model')
+    implementation project(':use-case')
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    testImplementation 'de.flapdoodle.embed:de.flapdoodle.embed.mongo.spring3x:4.21.0'
+    runtimeOnly('org.springframework.boot:spring-boot-devtools')
+}
